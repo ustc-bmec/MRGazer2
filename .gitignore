@@ -1,0 +1,28 @@
+# 数据文件（绝对不要上传原始 fMRI 数据！）
+*.nii
+*.nii.gz
+*.mat
+*.h5
+data/raw/
+
+# 模型权重（太大，不传）
+*.pth
+*.pt
+*.ckpt
+checkpoints/*.pth
+checkpoints/*.pt
+
+# 运行缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.vscode/
+.idea/
+
+# 日志
+logs/
+runs/
+*.log
