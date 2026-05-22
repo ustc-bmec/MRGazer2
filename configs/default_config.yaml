@@ -1,0 +1,60 @@
+# =============================================================================
+# MRGazer2 Default Configuration
+# Replace all paths with your actual data directories before running.
+# =============================================================================
+
+# ── Data Directories ──────────────────────────────────────────────────────────
+data:
+  raw_fmri_dir:       "/path/to/HCP_7T_eyes/"          # raw fMRI h5 files
+  raw_rest_dir:       "/path/to/HCP_7T_Rest_eyes/"     # resting-state raw h5
+  label_dir:          "/path/to/EyeH5s/"               # eye-tracking labels
+  affine_dir:         "/path/to/HCP_AffineNpy/"        # affine matrix (.npy)
+  pretrain_ckpt:      "/path/to/ckpt_epoch_50.pth"     # backbone checkpoint
+
+# ── Processed Dataset Paths ───────────────────────────────────────────────────
+dataset:
+  task_coord_dir:     "/path/to/dataset_task_with_coord/"
+  rest_coord_dir:     "/path/to/dataset_rest_with_coord/"
+  task_3tr_dir:       "/path/to/dataset_task_3trs/"
+  rest_3tr_dir:       "/path/to/dataset_rest_3trs/"
+
+# ── Model Save & Output ───────────────────────────────────────────────────────
+output:
+  model_save_dir:     "/path/to/checkpoints/"
+  log_dir:            "/path/to/logs/"
+  result_task_dir:    "/path/to/results/task/"
+  result_rest_dir:    "/path/to/results/rest/"
+  gradcam_fig_dir:    "/path/to/gradcam_figures/"
+
+# ── Training Hyperparameters ──────────────────────────────────────────────────
+training:
+  batch_size:         32
+  num_workers:        16
+  num_epochs:         40
+  learning_rate:      5.0e-5
+  weight_decay:       1.0e-4
+  grad_clip:          0.5
+  test_size:          0.2
+  random_seed:        42
+
+# ── Model Architecture ────────────────────────────────────────────────────────
+model:
+  vit_max_frames:     900
+  embed_dim:          1800
+  n_heads:            8
+  dim_head:           64
+  n_transformer_layers: 3
+  longformer_hidden:  256
+  longformer_layers:  1
+
+# ── Loss Weights ──────────────────────────────────────────────────────────────
+loss:
+  w_mse:              0.7
+  w_smooth_l1:        0.3
+  fixsacc_weights:    [0.66, 1.33]
+  blink_weights:      [0.3, 2.5, 1.5]
+
+# ── Preprocessing ─────────────────────────────────────────────────────────────
+preprocessing:
+  num_workers:        10
+  image_size:         [80, 80]
