@@ -31,8 +31,8 @@ MRGazer2/
 ├── preprocessing/          # Eye region extraction & dataset generation
 ├── models/                 # Model definitions
 │   ├── resnet_attention.py # Shared backbone (ResNet + CAM + PAM)
-│   ├── dual_stream/        # Chapter 3: dual-stream framework
-│   └── multimodal/         # Chapter 4: cross-modal attention fusion
+│   ├── dual_stream/        # dual-stream framework
+│   └── multimodal/         # cross-modal attention fusion
 ├── training/               # Training scripts
 ├── evaluation/             # Metric computation scripts
 ├── visualization/          # Grad-CAM visualization
